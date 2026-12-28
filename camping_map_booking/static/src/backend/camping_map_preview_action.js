@@ -1,5 +1,5 @@
-import { Component, onWillStart, proxy } from "@odoo/owl";
-import {ResourceMap} from "@ressource_map/components/resource_map/resource_map";
+import { Component, onWillStart, proxy, useProps } from "@odoo/owl";
+import {ResourceMap} from "@ressource_map/components/resource_map/resource_map.esm";
 import {_t} from "@web/core/l10n/translation";
 import {registry} from "@web/core/registry";
 import {useService} from "@web/core/utils/hooks";
@@ -7,7 +7,7 @@ import {useService} from "@web/core/utils/hooks";
 export class CampingMapPreviewAction extends Component {
     static template = "camping_map_booking.CampingMapPreviewAction";
     static components = {ResourceMap};
-    static props = ["*"];
+    props = useProps();
 
     setup() {
         this.orm = useService("orm");

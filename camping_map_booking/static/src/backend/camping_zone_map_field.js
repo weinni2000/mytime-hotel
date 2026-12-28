@@ -1,12 +1,12 @@
-import {Component} from "@odoo/owl";
+import { Component, useProps } from "@odoo/owl";
 import {registry} from "@web/core/registry";
 import {standardFieldProps} from "@web/views/fields/standard_field_props";
-import {ResourceMap} from "@ressource_map/components/resource_map/resource_map";
+import {ResourceMap} from "@ressource_map/components/resource_map/resource_map.esm";
 
 export class CampingZoneMapField extends Component {
     static template = "camping_map_booking.CampingZoneMapField";
     static components = {ResourceMap};
-    static props = {...standardFieldProps};
+    props = useProps(standardFieldProps);
 
     // Read straight from the record (reactive) rather than caching in local
     // state, so the map recolors when the tested vehicle / stay recomputes the

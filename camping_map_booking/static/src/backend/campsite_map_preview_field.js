@@ -1,15 +1,15 @@
-import { Component, onWillUpdateProps, proxy, usePlugin } from "@odoo/owl";
+import { Component, onWillUpdateProps, proxy, usePlugin, useProps } from "@odoo/owl";
 import { NotificationPlugin } from "@web/core/notifications/notification_plugin";
 import {registry} from "@web/core/registry";
 import {_t} from "@web/core/l10n/translation";
 import {useService} from "@web/core/utils/hooks";
 import {standardFieldProps} from "@web/views/fields/standard_field_props";
-import {ResourceMap} from "@ressource_map/components/resource_map/resource_map";
+import {ResourceMap} from "@ressource_map/components/resource_map/resource_map.esm";
 
 export class CampsiteMapPreviewField extends Component {
     static template = "camping_map_booking.CampsiteMapPreviewField";
     static components = {ResourceMap};
-    static props = {...standardFieldProps};
+    props = useProps(standardFieldProps);
 
     setup() {
         this.orm = useService("orm");

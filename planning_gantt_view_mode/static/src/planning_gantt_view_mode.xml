@@ -5,33 +5,33 @@
         <xpath expr="//b[hasclass('o_gantt_title')]" position="replace">
             <b
                 class="o_gantt_title d-flex align-items-center justify-content-center gap-2 bg-100 position-sticky start-0 p-2 border-end"
-                t-att-class="{ o_planning_gantt_view_mode_title: model.toggleWatchingMode }"
+                t-att-class="{ o_planning_gantt_view_mode_title: this.model.toggleWatchingMode }"
             >
-                <span class="text-truncate" t-out="model.metaData.string" />
+                <span class="text-truncate" t-out="this.model.metaData.string" />
                 <button
-                    t-if="model.toggleWatchingMode"
+                    t-if="this.model.toggleWatchingMode"
                     type="button"
                     class="o_planning_view_mode_toggle_grid btn btn-secondary btn-sm py-0"
-                    t-att-title="model.watchingModeTitle"
-                    t-on-click.stop="() => model.toggleWatchingMode()"
+                    t-att-title="this.model.watchingModeTitle"
+                    t-on-click.stop="() => this.model.toggleWatchingMode()"
                 >
                     <i
                         class="oi"
-                        t-att-data-icon="model.watchingMode ? 'visibility' : 'edit_square'"
+                        t-att-data-icon="this.model.watchingMode ? 'visibility' : 'edit_square'"
                     />
                 </button>
                 <button
-                    t-if="model.toggleFilter"
+                    t-if="this.model.toggleFilter"
                     type="button"
                     class="o_planning_resource_filter_grid btn btn-secondary btn-sm py-0"
-                    t-att-class="{ active: model.filterActive }"
-                    t-att-title="model.filterTitle"
-                    t-on-click.stop="() => model.toggleFilter()"
+                    t-att-class="{ active: this.model.filterActive }"
+                    t-att-title="this.model.filterTitle"
+                    t-on-click.stop="() => this.model.toggleFilter()"
                 >
                     <i class="oi oi-filled" data-icon="filter_alt" />
                 </button>
                 <button
-                    t-if="model.setFilterDomain"
+                    t-if="this.model.setFilterDomain"
                     type="button"
                     class="o_planning_resource_filter_edit_grid btn btn-secondary btn-sm py-0"
                     title="Edit the Gantt filter domain"
@@ -39,7 +39,7 @@
                 >
                     <i class="oi" data-icon="tune" />
                 </button>
-                <div t-if="model.applySavedFilter" class="btn-group" role="group">
+                <div t-if="this.model.applySavedFilter" class="btn-group" role="group">
                     <button
                         type="button"
                         class="o_planning_resource_filter_saved_grid btn btn-secondary btn-sm py-0 dropdown-toggle"
@@ -51,7 +51,7 @@
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li
-                            t-foreach="model.savedFilters"
+                            t-foreach="this.model.savedFilters"
                             t-as="savedFilter"
                             t-key="savedFilter.id"
                         >
@@ -61,22 +61,22 @@
                                 <i
                                     class="oi me-1 cursor-pointer"
                                     t-att-data-icon="savedFilter.is_default ? 'star' : 'star'"
-                                    t-att-title="model.defaultFilterTitle(savedFilter)"
-                                    t-on-click.stop="() => model.toggleDefaultFilter(savedFilter)"
+                                    t-att-title="this.model.defaultFilterTitle(savedFilter)"
+                                    t-on-click.stop="() => this.model.toggleDefaultFilter(savedFilter)"
                                 />
                                 <span
                                     class="text-truncate flex-grow-1 cursor-pointer"
                                     t-out="savedFilter.name"
-                                    t-on-click="() => model.applySavedFilter(savedFilter)"
+                                    t-on-click="() => this.model.applySavedFilter(savedFilter)"
                                 />
                                 <i
                                     class="oi ms-2 text-muted" data-icon="delete"
                                     title="Delete this saved filter"
-                                    t-on-click.stop="() => model.deleteSavedFilter(savedFilter)"
+                                    t-on-click.stop="() => this.model.deleteSavedFilter(savedFilter)"
                                 />
                             </div>
                         </li>
-                        <li t-if="model.savedFilters.length">
+                        <li t-if="this.model.savedFilters.length">
                             <hr class="dropdown-divider" />
                         </li>
                         <li>

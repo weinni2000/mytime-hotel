@@ -1,6 +1,6 @@
 import {registry} from "@web/core/registry";
 import {Interaction} from "@web/public/interaction";
-import {ResourceMap} from "@ressource_map/components/resource_map/resource_map";
+import {ResourceMap} from "@ressource_map/components/resource_map/resource_map.esm";
 
 export class CampingMapBooking extends Interaction {
     static selector = ".o_camping_map_booking";
