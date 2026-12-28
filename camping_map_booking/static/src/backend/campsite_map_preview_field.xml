@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="camping_map_booking.CampsiteMapPreviewField">
+        <div
+            class="o_camping_map_booking o_camping_map_backend_preview o_camping_map_editor"
+        >
+            <div class="d-flex align-items-end gap-2 mb-3">
+                <button
+                    type="button"
+                    class="btn btn-success"
+                    t-on-click="this.startNewPolygon"
+                    t-att-disabled="!this.state.selectedZoneId"
+                >
+                    <i class="oi me-1" data-icon="add" />New polygon<t
+                        t-if="this.selectedZoneName"
+                    >: <t t-out="this.selectedZoneName" /></t>
+                </button>
+                <div class="flex-grow-1">
+                    <label class="form-label">Zone</label>
+                    <select class="form-select" t-on-change="this.onZoneChange">
+                        <option value="">Select a zone...</option>
+                        <option
+                            t-foreach="this.state.zones"
+                            t-as="zone"
+                            t-key="zone.id"
+                            t-att-value="zone.id"
+                            t-out="zone.name"
+                        />
+                    </select>
+                </div>
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    t-on-click="this.undoPoint"
+                    t-att-disabled="!this.state.draftPoints.length"
+                >Undo</button>
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    t-on-click="this.clearPoints"
+                    t-att-disabled="!this.state.draftPoints.length"
+                >Clear</button>
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    t-on-click="this.saveZone"
+                >Save Zone</button>
+                <div class="d-flex flex-column">
+                    <label class="form-label">Label size</label>
+                    <input
+                        type="range"
+                        class="form-range"
+                        min="0.5"
+                        max="3"
+                        step="0.1"
+                        style="width: 130px;"
+                        t-att-value="this.labelScale"
+                        t-on-input="this.onLabelScaleChange"
+                    />
+                </div>
+            </div>
+            <p class="text-muted" t-if="this.state.drawing">
+                Click around the boundary of the zone. The zone closes automatically when saved.
+            </p>
+            <ResourceMap
+                t-if="this.mapImageUrl"
+                zones="this.zones"
+                mapImageUrl="this.mapImageUrl"
+                editable="true"
+                draftPoints="this.draftPoints"
+                legend="this.legend"
+                legendPosition="this.legendPosition"
+                labelScale="this.labelScale"
+                onMapClick.bind="this.addPoint"
+                onRemoveZone.bind="this.removeZone"
+                onCloseDraft.bind="this.saveZone"
+                onCornersChanged.bind="this.onCornersChanged"
+            />
+        </div>
+    </t>
+</templates>

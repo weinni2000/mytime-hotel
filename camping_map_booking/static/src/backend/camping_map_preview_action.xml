@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="camping_map_booking.CampingMapPreviewAction">
+        <div class="o_camping_map_booking o_camping_map_backend_preview p-3">
+            <ResourceMap
+                t-if="this.state.mapImageUrl"
+                zones="this.state.zones"
+                mapImageUrl="this.state.mapImageUrl"
+            />
+            <p t-else="" class="text-muted mb-0" t-out="this.state.emptyMessage" />
+        </div>
+    </t>
+</templates>

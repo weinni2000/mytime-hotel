@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-inherit="web_gantt.GanttRenderer.Header" t-inherit-mode="extension">
+        <xpath expr="//b[hasclass('o_gantt_title')]" position="replace">
+            <b
+                class="o_gantt_title d-flex align-items-center justify-content-center gap-2 bg-100 position-sticky start-0 p-2 border-end"
+                t-att-class="{ o_planning_gantt_view_mode_title: model.toggleWatchingMode }"
+            >
+                <span class="text-truncate" t-out="model.metaData.string" />
+                <button
+                    t-if="model.toggleWatchingMode"
+                    type="button"
+                    class="o_planning_view_mode_toggle_grid btn btn-secondary btn-sm py-0"
+                    t-att-title="model.watchingModeTitle"
+                    t-on-click.stop="() => model.toggleWatchingMode()"
+                >
+                    <i
+                        class="oi"
+                        t-att-data-icon="model.watchingMode ? 'visibility' : 'edit_square'"
+                    />
+                </button>
+                <button
+                    t-if="model.toggleFilter"
+                    type="button"
+                    class="o_planning_resource_filter_grid btn btn-secondary btn-sm py-0"
+                    t-att-class="{ active: model.filterActive }"
+                    t-att-title="model.filterTitle"
+                    t-on-click.stop="() => model.toggleFilter()"
+                >
+                    <i class="oi oi-filled" data-icon="filter_alt" />
+                </button>
+                <button
+                    t-if="model.setFilterDomain"
+                    type="button"
+                    class="o_planning_resource_filter_edit_grid btn btn-secondary btn-sm py-0"
+                    title="Edit the Gantt filter domain"
+                    t-on-click.stop="() => this.editFilterDomain()"
+                >
+                    <i class="oi" data-icon="tune" />
+                </button>
+                <div t-if="model.applySavedFilter" class="btn-group" role="group">
+                    <button
+                        type="button"
+                        class="o_planning_resource_filter_saved_grid btn btn-secondary btn-sm py-0 dropdown-toggle"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                        title="Saved Gantt filters"
+                    >
+                        <i class="oi" data-icon="bookmark" />
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li
+                            t-foreach="model.savedFilters"
+                            t-as="savedFilter"
+                            t-key="savedFilter.id"
+                        >
+                            <div
+                                class="dropdown-item d-flex align-items-center justify-content-between"
+                            >
+                                <i
+                                    class="oi me-1 cursor-pointer"
+                                    t-att-data-icon="savedFilter.is_default ? 'star' : 'star'"
+                                    t-att-title="model.defaultFilterTitle(savedFilter)"
+                                    t-on-click.stop="() => model.toggleDefaultFilter(savedFilter)"
+                                />
+                                <span
+                                    class="text-truncate flex-grow-1 cursor-pointer"
+                                    t-out="savedFilter.name"
+                                    t-on-click="() => model.applySavedFilter(savedFilter)"
+                                />
+                                <i
+                                    class="oi ms-2 text-muted" data-icon="delete"
+                                    title="Delete this saved filter"
+                                    t-on-click.stop="() => model.deleteSavedFilter(savedFilter)"
+                                />
+                            </div>
+                        </li>
+                        <li t-if="model.savedFilters.length">
+                            <hr class="dropdown-divider" />
+                        </li>
+                        <li>
+                            <a
+                                href="#"
+                                class="dropdown-item"
+                                t-on-click.prevent="() => this.saveCurrentFilter()"
+                            >
+                                <i class="oi me-1" data-icon="add" />Save current filter...
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </b>
+        </xpath>
+    </t>
+
+</templates>

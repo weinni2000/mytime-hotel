@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_mail_to_booking_user,mail.to.booking.user,mail.to.booking,base.group_user,crud,
+access_mail_to_booking_product_mapping_user,mail.to.booking.product.mapping.user,mail.to.booking.product.mapping,base.group_user,crud,
+access_mail_to_booking_product_mapping_wizard_user,mail.to.booking.product.mapping.wizard.user,mail.to.booking.product.mapping.wizard,base.group_user,crud,
+access_mail_to_booking_subject_blocklist_user,mail.to.booking.subject.blocklist.user,mail.to.booking.subject.blocklist,base.group_user,crud,
+access_mail_to_booking_excluded_email_user,mail.to.booking.excluded.email.user,mail.to.booking.excluded.email,base.group_user,crud,
+access_mail_to_booking_not_booking_wizard_user,mail.to.booking.not.booking.wizard.user,mail.to.booking.not.booking.wizard,base.group_user,crud,

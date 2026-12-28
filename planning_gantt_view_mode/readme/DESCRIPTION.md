@@ -1,0 +1,30 @@
+This module adds a **Planning / Watching** toggle button to the Planning
+schedule (Gantt) view.
+
+- **Planning mode** (default) keeps Odoo's standard behaviour: every bookable
+  resource, role and employee is shown as a row, even when it has no shift, so
+  you can plan new shifts onto empty rows.
+- **Watching mode** collapses the schedule down to the rows that actually
+  contain a booking, giving a clean read-only overview.
+
+A **Filter** button sits next to the toggle: it restricts the schedule to the
+resources matching an editable domain (default `resource_type = material`,
+i.e. bungalows, pitches, tools, ...). The domain is resolved to resource ids and
+applied through Planning's `filter_resource_ids`, so empty resources stay
+visible. A second button opens a domain editor prefilled with the current
+domain, letting you change what the filter shows from the frontend.
+
+A third button, next to the filter controls, opens a dropdown of **saved
+resource filters**: pick one to apply its domain, save the current domain as
+a new named entry, or delete an entry you no longer need. Saved filters are
+personal (only visible to the user who created them) and persist across
+sessions, analogous to the search bar's favorites.
+
+When saving a filter you can tick **Use by default**, or click the star next
+to any already-saved filter in the dropdown to toggle it. The default filter
+(shown with a filled star) is applied automatically every time the Gantt view
+is opened, the same way a default favorite works in the search bar. Only one
+saved filter per user can be the default.
+
+All controls, including the saved-filters dropdown, sit next to the
+**Schedule** title in the Gantt grid header.

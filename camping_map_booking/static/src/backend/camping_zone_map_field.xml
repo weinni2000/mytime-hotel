@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="camping_map_booking.CampingZoneMapField">
+        <div class="o_camping_map_booking o_camping_map_backend_preview">
+            <ResourceMap
+                t-if="this.mapImageUrl"
+                zones="this.shapes"
+                mapImageUrl="this.mapImageUrl"
+                legend="this.legend"
+                legendPosition="this.legendPosition"
+                labelScale="this.labelScale"
+            />
+            <p t-else="" class="text-muted mb-0">
+                Set this zone's map and draw its outline to preview it here.
+            </p>
+        </div>
+    </t>
+</templates>
